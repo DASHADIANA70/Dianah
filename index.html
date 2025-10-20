@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diana Wangui Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #ffffff;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(90deg, #ff66cc, #cc66ff);
+      color: white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.4rem;
+      font-weight: 600;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+    }
+
+    .project {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-3px);
+    }
+
+    .project h3 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: #111;
+    }
+
+    .more-text {
+      display: block;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0.8;
+      line-height: 1.6;
+      transition: max-height 0.6s ease, opacity 0.4s ease;
+    }
+
+    .read-more-btn {
+      margin-top: 10px;
+      background: linear-gradient(90deg, #ff66cc, #cc66ff);
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .read-more-btn:hover {
+      background: linear-gradient(90deg, #ff4fbf, #b24cff);
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 0.9rem;
+      background: #f9f9f9;
+      color: #555;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Diana Wangui</h1>
+    <p>UX/UI Designer · Creative Thinker · Front-End Enthusiast</p>
+  </header>
+
+  <section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="project">
+      <h3>HAYDN – Brand & UI System</h3>
+      <p>
+        Created a brand system and UI design for an app that helps musicians share ideas.
+        <span class="more-text">
+          This included building a responsive Figma prototype, defining the color palette,
+          typography, and interactive components. The project improved user flow and brand consistency.
+        </span>
+      </p>
+      <button class="read-more-btn">Read More</button>
+    </div>
+
+    <div class="project">
+      <h3>OSIEPES – Savings Portal</h3>
+      <p>
+        Designed a web interface for a community savings portal used to track contributions.
+        <span class="more-text">
+          Focused on creating a minimal dashboard UI with data tables, modern icons, and
+          clean typography. Integrated user-friendly flow for viewing member details and
+          transaction summaries.
+        </span>
+      </p>
+      <button class="read-more-btn">Read More</button>
+    </div>
+
+    <div class="project">
+      <h3>Personal Portfolio Redesign</h3>
+      <p>
+        Rebuilt my own portfolio with better accessibility and responsive structure.
+        <span class="more-text">
+          Improved page load speed, added semantic HTML, and styled using gradient
+          accents for a brighter visual identity. The design highlights simplicity
+          and interactivity while keeping focus on the work.
+        </span>
+      </p>
+      <button class="read-more-btn">Read More</button>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Diana Wangui. All Rights Reserved.
+  </footer>
+
+  <script>
+    document.querySelectorAll(".read-more-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        const moreText = button.previousElementSibling.querySelector(".more-text");
+        const isExpanded = button.classList.toggle("expanded");
+
+        if (isExpanded) {
+          moreText.style.maxHeight = moreText.scrollHeight + "px";
+          button.textContent = "Read Less";
+        } else {
+          moreText.style.maxHeight = null;
+          button.textContent = "Read More";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
